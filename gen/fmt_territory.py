@@ -18,11 +18,17 @@ class Ball:
     def __init__(self, side, x, y, ang, speed, r, power=3):
         self.side, self.x, self.y, self.r = side, x, y, r
         self.power = self.max_power = power
+        self.returning = False
         self.vx, self.vy = speed * math.cos(ang), speed * math.sin(ang)
 
 
 def simulate_step(grid, balls, n, cell, dt):
-    """grid[i][j]: 0 = left colour, 1 = right colour. Ball coordinates in field pixels."""
+    """grid[i][j]: 0 = left colour, 1 = right colour. Ball coordinates in field pixels.
+
+    A ball in attack mode flips enemy cells it touches (power decreases). When power runs out it
+    turns back and flies home in 'return' mode, passing through enemy cells without touching them,
+    until it is back on its own colour — so a ball can never get trapped jittering in enemy land.
+    """
     flips = 0
     for b in balls:
         own = 0 if b.side == "L" else 1
@@ -31,20 +37,30 @@ def simulate_step(grid, balls, n, cell, dt):
         if b.x > FIELD - b.r: b.x, b.vx = FIELD - b.r, -abs(b.vx)
         if b.y < b.r: b.y, b.vy = b.r, abs(b.vy)
         if b.y > FIELD - b.r: b.y, b.vy = FIELD - b.r, -abs(b.vy)
-        ci, cj = int(b.x // cell), int(b.y // cell)
-        if 0 <= ci < n and 0 <= cj < n and grid[ci][cj] == own:
-            b.power = b.max_power                      # recharge inside own territory
+        ci, cj = min(n - 1, int(b.x // cell)), min(n - 1, int(b.y // cell))
+        if grid[ci][cj] == own:
+            if b.returning or b.power < b.max_power:
+                b.returning = False
+                b.power = b.max_power                  # recharge at home
+        if b.returning:
+            continue
+        hit_x = hit_y = False
         for ang in (0, math.pi / 2, math.pi, 3 * math.pi / 2):
             px, py = b.x + math.cos(ang) * b.r, b.y + math.sin(ang) * b.r
             i, j = int(px // cell), int(py // cell)
             if 0 <= i < n and 0 <= j < n and grid[i][j] != own:
                 grid[i][j] = own; flips += 1
                 b.power -= 1
-                if b.power <= 0:                       # out of power: bounce back home
-                    if abs(math.cos(ang)) > 0.5:
-                        b.vx = -b.vx
-                    else:
-                        b.vy = -b.vy
+                if abs(math.cos(ang)) > 0.5:
+                    hit_x = True
+                else:
+                    hit_y = True
+                if b.power <= 0:
+                    break
+        if b.power <= 0:                               # exhausted: turn round and fly home
+            b.vx, b.vy = -b.vx, -b.vy
+            b.returning = True
+        # while it still has power the ball ploughs straight through enemy cells
     return flips
 
 
@@ -53,7 +69,7 @@ def setup(spec):
     grid = [[0 if i < n // 2 else 1 for j in range(n)] for i in range(n)]
     rng = random.Random(spec["seed"])
     balls = []
-    for side, cnt, spd, pw in (("L", spec["nL"], spec["vL"], spec.get("pL", 3)), ("R", spec["nR"], spec["vR"], spec.get("pR", 3))):
+    for side, cnt, spd, pw in (("L", spec["nL"], spec["vL"], spec.get("pL", 5)), ("R", spec["nR"], spec["vR"], spec.get("pR", 5))):
         for k in range(cnt):
             x = FIELD * (0.25 if side == "L" else 0.75) + rng.uniform(-60, 60)
             y = FIELD * (k + 1) / (cnt + 1)
