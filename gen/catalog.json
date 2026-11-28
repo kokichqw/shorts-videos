@@ -1,0 +1,22 @@
+[
+ {"left": {"grow":"damage","op":"mul","k":2,"on":"hit"},  "right": {"grow":"balls","op":"mul","k":2,"on":"hit"}},
+ {"left": {"grow":"damage","op":"add","k":1,"on":"hit"},  "right": {"grow":"balls","op":"mul","k":2,"on":"wall"}},
+ {"left": {"grow":"damage","op":"add","k":5,"on":"hit"},  "right": {"grow":"damage","op":"mul","k":2,"on":"wall"}},
+ {"left": {"grow":"balls","op":"add","k":1,"on":"hit"},   "right": {"grow":"damage","op":"add","k":2,"on":"hit"}},
+ {"left": {"grow":"damage","op":"mul","k":3,"on":"wall"}, "right": {"grow":"balls","op":"mul","k":2,"on":"wall"}},
+ {"left": {"grow":"damage","op":"add","k":10,"on":"hit"}, "right": {"grow":"balls","op":"add","k":1,"on":"hit"}},
+ {"left": {"grow":"balls","op":"mul","k":3,"on":"wall"},  "right": {"grow":"damage","op":"mul","k":2,"on":"hit"}},
+ {"left": {"grow":"damage","op":"mul","k":1.5,"on":"hit"},"right": {"grow":"damage","op":"add","k":10,"on":"hit"}},
+ {"left": {"grow":"balls","op":"add","k":2,"on":"wall"},  "right": {"grow":"damage","op":"add","k":1,"on":"hit"}},
+ {"left": {"grow":"damage","op":"mul","k":2,"on":"wall"}, "right": {"grow":"balls","op":"add","k":1,"on":"hit"}},
+ {"left": {"grow":"balls","op":"mul","k":2,"on":"hit"},   "right": {"grow":"damage","op":"mul","k":10,"on":"wall"}},
+ {"left": {"grow":"damage","op":"add","k":3,"on":"hit"},  "right": {"grow":"damage","op":"mul","k":1.2,"on":"hit"}},
+ {"left": {"grow":"balls","op":"add","k":5,"on":"wall"},  "right": {"grow":"balls","op":"mul","k":2,"on":"wall"}},
+ {"left": {"grow":"damage","op":"mul","k":3,"on":"hit"},  "right": {"grow":"balls","op":"mul","k":3,"on":"hit"}},
+ {"left": {"grow":"damage","op":"add","k":100,"on":"wall"},"right": {"grow":"damage","op":"add","k":2,"on":"hit"}},
+ {"left": {"grow":"balls","op":"add","k":1,"on":"hit"},   "right": {"grow":"damage","op":"mul","k":2,"on":"wall"}},
+ {"left": {"grow":"damage","op":"mul","k":1.1,"on":"hit"},"right": {"grow":"damage","op":"add","k":1,"on":"hit"}},
+ {"left": {"grow":"balls","op":"mul","k":2,"on":"wall"},  "right": {"grow":"balls","op":"add","k":1,"on":"hit"}},
+ {"left": {"grow":"damage","op":"add","k":50,"on":"wall"},"right": {"grow":"balls","op":"add","k":3,"on":"wall"}},
+ {"left": {"grow":"damage","op":"mul","k":2,"on":"hit"},  "right": {"grow":"damage","op":"add","k":100,"on":"hit"}}
+]
