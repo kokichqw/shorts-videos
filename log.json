@@ -1,0 +1,63 @@
+[
+ {
+  "name": "manual_001",
+  "date": "2026-11-28",
+  "catalog_index": 1,
+  "file": null,
+  "title": "+1 урон против ×2 шаров. Кто победит? #shorts",
+  "url": "https://youtube.com/shorts/bqOLWaf2ru8",
+  "published": true
+ },
+ {
+  "name": "manual_002",
+  "date": "2026-11-28",
+  "catalog_index": 0,
+  "file": null,
+  "title": "×2 урон против ×2 шаров. Кто победит? #shorts",
+  "url": "https://youtube.com/shorts/i3460MZ-ymg",
+  "published": true
+ },
+ {
+  "name": "2026-11-28_003",
+  "date": "2026-11-28",
+  "catalog_index": 2,
+  "file": "videos/2026-11-28_003.mp4",
+  "title": "+5 урон за удар против ×2 урон за стену. Кто победит? #shorts",
+  "description": "Слева +5 урон за удар, справа ×2 урон за стену. Угадали победителя до финальной стены? Пишите в комментариях, какие правила взять дальше.",
+  "tags": [
+   "шары",
+   "симуляция",
+   "анимация",
+   "кто победит",
+   "satisfying",
+   "shorts"
+  ],
+  "result": "8:10",
+  "winner": "×2 урон",
+  "share": "6 из 6",
+  "duration": 23.5,
+  "spec": {
+   "left": {
+    "grow": "damage",
+    "op": "add",
+    "k": 5,
+    "on": "hit"
+   },
+   "right": {
+    "grow": "damage",
+    "op": "mul",
+    "k": 2,
+    "on": "wall"
+   },
+   "base": 2,
+   "g": 2.0,
+   "seed": 6,
+   "target": 10,
+   "t_slow": 12.133333333333285,
+   "speed": 0.8088888888888857,
+   "palette": 2,
+   "share": "6 из 6"
+  },
+  "published": false
+ }
+]
