@@ -120,14 +120,29 @@ def make_array(case, n, seed):
     return a
 
 
-def draw_bars(d, side, snap, hi, col, done):
+def draw_bars(d, side, snap, hi, col, done, disp):
+    """disp: value -> displayed (float) position; bars glide to their new slot and lift while moving."""
     x0 = COL_X[side]; top, bot = 380, 1180
     d.rounded_rectangle([x0 - 5, top - 25, x0 + COL_W + 5, bot + 15], 22, fill=PANEL, outline=col, width=4)
     n = len(snap); w = (COL_W - 20) / n
     for i, v in enumerate(snap):
-        h = (bot - top - 30) * v / n
-        c = WHITE if i in hi else (mix(col, 0.55, WHITE) if done else col)
-        d.rectangle([x0 + 10 + i * w + 1, bot - h, x0 + 10 + (i + 1) * w - 1, bot], fill=c)
+        disp[v] = disp.get(v, i) + (i - disp.get(v, i)) * 0.32
+    moving = []
+    for v, p in disp.items():
+        h = (bot - top - 90) * v / n
+        delta = abs(p - snap.index(v)) if False else 0
+        moving.append((v, p, h))
+    pos_now = {v: i for i, v in enumerate(snap)}
+    still = [(v, p, h) for v, p, h in moving if abs(p - pos_now[v]) < 0.08]
+    fly = [(v, p, h) for v, p, h in moving if abs(p - pos_now[v]) >= 0.08]
+    for v, p, h in still:
+        c = WHITE if pos_now[v] in hi else (mix(col, 0.55, WHITE) if done else col)
+        d.rectangle([x0 + 10 + p * w + 1, bot - h, x0 + 10 + (p + 1) * w - 1, bot], fill=c)
+    for v, p, h in fly:                      # moving bars on top: white, lifted in an arc
+        dist = abs(p - pos_now[v])
+        lift = min(70, 18 + dist * 14)
+        d.rectangle([x0 + 10 + p * w - 1, bot - h - lift, x0 + 10 + (p + 1) * w + 1, bot - lift], fill=WHITE)
+        d.rectangle([x0 + 10 + p * w + 1, bot - 6, x0 + 10 + (p + 1) * w - 1, bot], fill=mix(col, 0.35, PANEL))
 
 
 def render(spec, out, preview=None):
@@ -136,25 +151,26 @@ def render(spec, out, preview=None):
     cols = dict(zip("LR", PALETTES[spec["palette"]]))
     win = "L" if len(tL) <= len(tR) else "R"
     fast = min(len(tL), len(tR))
-    per = max(1.0, fast / (12 * FPS))            # comparisons per frame so the winner finishes at ~12 s
+    per = fast / (13 * FPS)                      # comparisons per frame: winner finishes at ~13 s (may be <1)
     w = Writer(out, preview)
     pL = pR = 0.0; done_at = None
+    disps = {"L": {}, "R": {}}
     while True:
-        boost = 1.0 if done_at is None else 1.0 + min(5, (w.t - done_at) * 2)   # fast-forward the loser
+        boost = 1.0 if done_at is None else 1.0 + min(11, (w.t - done_at) * 3)   # fast-forward the loser
         pL = min(len(tL) - 1, pL + per * boost); pR = min(len(tR) - 1, pR + per * boost)
         img, d = canvas()
         header(d, "Какая сортировка быстрее?", f"один массив: {CASES[spec['case']]}, {spec['n']} чисел")
         for side, tr, p in (("L", tL, pL), ("R", tR, pR)):
             snap, hi = tr[int(p)]
             fin = int(p) >= len(tr) - 1
-            draw_bars(d, side, snap, hi, cols[side], fin)
+            draw_bars(d, side, snap, hi, cols[side], fin, disps[side])
             cx = COL_X[side] + COL_W / 2
             fit_text(d, (cx, 318), NAMES[spec["left"] if side == "L" else spec["right"]], COL_W - 20, 44, cols[side])
             text(d, (cx, 1225), "сравнений", 28, GREY, bold=False)
             text(d, (cx, 1275), f"{int(p) + 1 if not fin else len(tr) - 1}", 52, cols[side])
             if fin:
                 text(d, (cx, 1335), "ГОТОВО", 34, WHITE)
-            if hi and int(p) % max(1, int(per)) == 0:
+            if hi and w.fr % 2 == 0:
                 w.sound("tone", f=200 + 900 * snap[hi[0]] / spec["n"], gain=0.12)
         if done_at is None and (pL >= len(tL) - 1 or pR >= len(tR) - 1):
             done_at = w.t; w.sound("whoosh")

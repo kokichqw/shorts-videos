@@ -88,9 +88,13 @@ def main_other(out, fmt):
             sys.exit(f"all {fmt} matchups used: add new ones to MATCHUPS in fmt_{fmt}.py")
         idx = free[0]
     m = mod.MATCHUPS[idx]
-    spec = {"left": m[0], "right": m[1], "palette": len(log) % len(PALETTES)}
+    spec = {"palette": len(log) % len(PALETTES)}
+    if fmt == "quiz":
+        spec["rounds"] = [list(p) for p in m]
+    else:
+        spec.update({"left": m[0], "right": m[1]})
     if fmt == "sort":
-        spec.update({"case": m[2], "n": 60, "seed": idx + 1})
+        spec.update({"case": m[2], "n": 40, "seed": idx + 1})
     elif fmt == "speed":
         spec["distance"] = m[2]
     date = datetime.date.today().isoformat()

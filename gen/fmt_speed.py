@@ -88,7 +88,8 @@ def meta(spec, res):
             "tags": ["кто быстрее", "скорость", "сравнение", "факты", "shorts"]}
 
 
-MATCHUPS = [("bolt", "cheetah", 100), ("horse", "greyhound", 100), ("afrosiyob", "shinkansen", 1000),
-            ("f1", "bugatti", 1000), ("cheetah", "horse", 100), ("falcon", "f1", 1000),
-            ("afrosiyob", "f1", 1000), ("bolt", "horse", 100), ("shinkansen", "bugatti", 1000),
-            ("cheetah", "greyhound", 100), ("falcon", "afrosiyob", 1000), ("bolt", "greyhound", 100)]
+# Ordered for surprise: close or counter-intuitive results first.
+MATCHUPS = [("bolt", "cat", 100), ("bolt", "grizzly", 100), ("greyhound", "horse", 100),
+            ("falcon", "bugatti", 1000), ("kangaroo", "greyhound", 100), ("cat", "grizzly", 100),
+            ("afrosiyob", "falcon", 1000), ("grizzly", "kangaroo", 100), ("kangaroo", "horse", 100),
+            ("shinkansen", "f1", 1000)]

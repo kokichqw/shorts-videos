@@ -1,12 +1,87 @@
 {
  "_note": "Top speeds, checked 2026-11-28. Only add entries with a named, checkable source. 'src' is shown in the frame.",
- "bolt":       {"name": "Усэйн Болт",     "emoji": "🏃", "kmh": 44.72,   "src": "World Athletics, Берлин 2009 (отрезок 60–80 м)", "url": "https://www.topendsports.com/resources/records/speed.htm"},
- "cheetah":    {"name": "Гепард",         "emoji": "🐆", "kmh": 102.5,   "src": "WCS: рекордный замер", "url": "https://blog.wcs.org/photo/?p=4598"},
- "horse":      {"name": "Скаковая лошадь", "emoji": "🐎", "kmh": 70.35,  "src": "Guinness: Winning Brew, 2008", "url": "https://guinnessworldrecords.com/world-records/fastest-speed-for-a-race-horse"},
- "greyhound":  {"name": "Грейхаунд",      "emoji": "🐕", "kmh": 69.0,    "src": "скачки борзых, пиковая скорость", "url": "https://en.wikipedia.org/wiki/Greyhound"},
- "afrosiyob":  {"name": "Афросиаб",       "emoji": "🚄", "kmh": 250.0,   "src": "Узбекистон темир йўллари", "url": "https://www.uzdaily.ru/en/first-high-speed-talgo-electricity-train-arrives-in-tashkent"},
- "shinkansen": {"name": "Синкансэн E5",   "emoji": "🚅", "kmh": 320.0,   "src": "JR East, рабочая скорость", "url": "https://www.railwaygazette.com/passenger/jr-east-introduces-320-km/h-running/37860.article"},
- "f1":         {"name": "Болид F1",       "emoji": "🏎️", "kmh": 372.6,  "src": "Guinness: Монтойя, Монца 2005", "url": "https://www.guinnessworldrecords.com/world-records/fastest-speed-outright-in-a-formula-one-grand-prix"},
- "bugatti":    {"name": "Bugatti Chiron SS", "emoji": "🚗", "kmh": 490.484, "src": "Bugatti / TÜV, рекорд 2019", "url": "https://newsroom.bugatti.com/press-releases/bugatti-breaks-the-300-mph-barrier"},
- "falcon":     {"name": "Сапсан в пике",  "emoji": "🦅", "kmh": 320.0,   "src": "Guinness: пикирование", "url": "https://guinnessworldrecords.com/world-records/70929-fastest-bird-diving"}
+ "bolt": {
+  "name": "Усэйн Болт",
+  "emoji": "🏃",
+  "kmh": 44.72,
+  "src": "World Athletics, Берлин 2009 (отрезок 60–80 м)",
+  "url": "https://www.topendsports.com/resources/records/speed.htm"
+ },
+ "cheetah": {
+  "name": "Гепард",
+  "emoji": "🐆",
+  "kmh": 102.5,
+  "src": "WCS: рекордный замер",
+  "url": "https://blog.wcs.org/photo/?p=4598"
+ },
+ "horse": {
+  "name": "Скаковая лошадь",
+  "emoji": "🐎",
+  "kmh": 70.35,
+  "src": "Guinness: Winning Brew, 2008",
+  "url": "https://guinnessworldrecords.com/world-records/fastest-speed-for-a-race-horse"
+ },
+ "greyhound": {
+  "name": "Грейхаунд",
+  "emoji": "🐕",
+  "kmh": 69.0,
+  "src": "скачки борзых, пиковая скорость",
+  "url": "https://en.wikipedia.org/wiki/Greyhound"
+ },
+ "afrosiyob": {
+  "name": "Афросиаб",
+  "emoji": "🚄",
+  "kmh": 250.0,
+  "src": "Узбекистон темир йўллари",
+  "url": "https://www.uzdaily.ru/en/first-high-speed-talgo-electricity-train-arrives-in-tashkent"
+ },
+ "shinkansen": {
+  "name": "Синкансэн E5",
+  "emoji": "🚅",
+  "kmh": 320.0,
+  "src": "JR East, рабочая скорость",
+  "url": "https://www.railwaygazette.com/passenger/jr-east-introduces-320-km/h-running/37860.article"
+ },
+ "f1": {
+  "name": "Болид F1",
+  "emoji": "🏎️",
+  "kmh": 372.6,
+  "src": "Guinness: Монтойя, Монца 2005",
+  "url": "https://www.guinnessworldrecords.com/world-records/fastest-speed-outright-in-a-formula-one-grand-prix"
+ },
+ "bugatti": {
+  "name": "Bugatti Chiron SS",
+  "emoji": "🚗",
+  "kmh": 490.484,
+  "src": "Bugatti / TÜV, рекорд 2019",
+  "url": "https://newsroom.bugatti.com/press-releases/bugatti-breaks-the-300-mph-barrier"
+ },
+ "falcon": {
+  "name": "Сапсан в пике",
+  "emoji": "🦅",
+  "kmh": 320.0,
+  "src": "Guinness: пикирование",
+  "url": "https://guinnessworldrecords.com/world-records/70929-fastest-bird-diving"
+ },
+ "grizzly": {
+  "name": "Гризли",
+  "emoji": "🐻",
+  "kmh": 56.0,
+  "src": "NPS (служба нацпарков США)",
+  "url": "https://www.nps.gov/articles/denali-bear-management.htm"
+ },
+ "kangaroo": {
+  "name": "Кенгуру",
+  "emoji": "🦘",
+  "kmh": 64.0,
+  "src": "Guinness: восточный серый кенгуру",
+  "url": "https://www.guinnessworldrecords.es/world-records/70443-fastest-kangaroo"
+ },
+ "cat": {
+  "name": "Кошка (египетская мау)",
+  "emoji": "🐈",
+  "kmh": 48.0,
+  "src": "Guinness: самая быстрая порода кошек",
+  "url": "https://www.guinnessworldrecords.com/world-records/411760-fastest-breed-of-domestic-cat"
+ }
 }

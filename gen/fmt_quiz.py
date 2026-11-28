@@ -53,62 +53,70 @@ def fmt_area(a):
 
 
 def render(spec, out, preview=None):
-    A, B = spec["left"], spec["right"]
-    rA, eA = project(A); rB, eB = project(B)
-    fitA, fitB = (COL_W - 40) / eA, (COL_W - 40) / eB
-    true_s = min(fitA, fitB)              # common km->px scale: the bigger country fills its column
+    """spec["rounds"] = [[A, B], [A, B], [A, B]] — three fast rounds in one video."""
     cols = dict(zip("LR", PALETTES[spec["palette"]]))
-    aA, aB = C[A]["area_km2"], C[B]["area_km2"]
     w = Writer(out, preview)
-    n_guess, n_morph, n_hold = int(5.5 * FPS), int(1.6 * FPS), int(2.2 * FPS)
+    n_guess, n_morph, n_hold = int(3 * FPS), int(0.7 * FPS), int(1.1 * FPS)
+    results = []
     img = None
-    for f in range(n_guess + n_morph + n_hold):
-        img, d = canvas()
-        header(d, "Какая страна больше?", "угадай до конца отсчёта")
-        k = 0.0 if f < n_guess else min(1.0, (f - n_guess) / n_morph)
-        k = k * k * (3 - 2 * k)
-        for side, key, rings, fit, area in (("L", A, rA, fitA, aA), ("R", B, rB, fitB, aB)):
-            x0 = COL_X[side]; cx = x0 + COL_W / 2
-            d.rounded_rectangle([x0, BOX_TOP - 30, x0 + COL_W, BOX_BOT + 30], 22, fill=PANEL, outline=cols[side], width=4)
-            s = fit + (true_s - fit) * k
-            draw_shape(d, rings, s, cx, (BOX_TOP + BOX_BOT) / 2, cols[side])
-            fit_text(d, (cx, BOX_BOT + 85), name(key), COL_W, 44, cols[side])
-            if k > 0.5:
-                text(d, (cx, BOX_BOT + 140), fmt_area(area), 36, mix(WHITE, (k - 0.5) * 2))
-        if f < n_guess:
-            left = 5 - int(f / FPS)
-            if left >= 1:
-                text(d, (CX, BOX_BOT + 230), str(left), 90, WHITE)
+    for rn, (A, B) in enumerate(spec["rounds"]):
+        rA, eA = project(A); rB, eB = project(B)
+        fitA, fitB = (COL_W - 40) / eA, (COL_W - 40) / eB
+        true_s = min(fitA, fitB)
+        aA, aB = C[A]["area_km2"], C[B]["area_km2"]
+        for f in range(n_guess + n_morph + n_hold):
+            img, d = canvas()
+            header(d, "Какая страна больше?", f"раунд {rn + 1} из {len(spec['rounds'])}")
+            k = 0.0 if f < n_guess else min(1.0, (f - n_guess) / n_morph)
+            k = k * k * (3 - 2 * k)
+            for side, key, rings, fit, area in (("L", A, rA, fitA, aA), ("R", B, rB, fitB, aB)):
+                x0 = COL_X[side]; cx = x0 + COL_W / 2
+                won = k >= 1 and area == max(aA, aB)
+                d.rounded_rectangle([x0, BOX_TOP - 30, x0 + COL_W, BOX_BOT + 30], 22, fill=PANEL,
+                                    outline=WHITE if won else cols[side], width=8 if won else 4)
+                draw_shape(d, rings, fit + (true_s - fit) * k, cx, (BOX_TOP + BOX_BOT) / 2, cols[side])
+                fit_text(d, (cx, BOX_BOT + 85), name(key), COL_W, 44, cols[side])
+                if k > 0.5:
+                    text(d, (cx, BOX_BOT + 140), fmt_area(area), 36, mix(WHITE, (k - 0.5) * 2))
+            if f < n_guess:
+                left = 3 - int(f / FPS)
+                text(d, (CX, BOX_BOT + 235), str(left), 90, WHITE)
                 if f % FPS == 0:
                     w.sound("clock")
-            text(d, (CX, 330), "сейчас обе — одного размера", 26, GREY, bold=False)
-        else:
-            text(d, (CX, 330), "а теперь в настоящем масштабе", 26, GREY, bold=False)
-            if f == n_guess:
-                w.sound("whoosh")
-        text(d, (CX, 1405), "контуры и площади: Natural Earth", 22, GREY, bold=False)
-        w.emit(img)
-    win = "L" if aA > aB else "R"
-    big, small = (A, B) if win == "L" else (B, A)
-    ratio = max(aA, aB) / min(aA, aB)
-    lines = [(name(big).upper(), 76, cols[win], True), ("БОЛЬШЕ", 56, cols[win], True),
-             (f"в {ratio:.2f} раза".replace(".", ","), 50, WHITE, True),
-             (f"{name(big)}: {fmt_area(C[big]['area_km2'])}", 34, GREY, False),
-             (f"{name(small)}: {fmt_area(C[small]['area_km2'])}", 34, GREY, False)]
+                text(d, (CX, 330), "сейчас обе одного размера", 26, GREY, bold=False)
+            else:
+                text(d, (CX, 330), "настоящий масштаб", 26, GREY, bold=False)
+                if f == n_guess:
+                    w.sound("whoosh")
+            for i in range(len(spec["rounds"])):        # round progress dots
+                c = WHITE if i <= rn else mix(GREY, 0.4)
+                d.ellipse([CX - 50 + i * 40 - 9, 1395 - 9, CX - 50 + i * 40 + 9, 1395 + 9], fill=c)
+            text(d, (CX, 1440), "контуры и площади: Natural Earth", 20, GREY, bold=False)
+            w.emit(img)
+        big, small = (A, B) if aA > aB else (B, A)
+        results.append((big, small, max(aA, aB) / min(aA, aB)))
+    lines = [("СКОЛЬКО УГАДАЛИ?", 64, WHITE, True)]
+    for big, small, r in results:
+        lines.append((f"{name(big)} > {name(small)} в {r:.2f} раза".replace(".", ","), 36, GREY, False))
+    lines.append(("пишите счёт в комментариях", 34, cols["L"], True))
     dur = w.finish(img, lines)
-    return {"duration": dur, "winner": name(big), "result": f"{aA}:{aB}"}
+    return {"duration": dur, "winner": ", ".join(name(b) for b, _, _ in results),
+            "result": "; ".join(f"{name(b)}>{name(s)}" for b, s, _ in results)}
 
 
 def meta(spec, res):
-    a, b = name(spec["left"]), name(spec["right"])
-    return {"title": f"{a} или {b}: какая страна больше? #shorts",
-            "description": (f"Сначала обе страны одного размера — угадайте, потом настоящий масштаб. "
-                            "Контуры и площади: Natural Earth (равновеликая проекция). Угадали? Какие страны сравнить дальше?"),
-            "ig_caption": f"{a} или {b}: какая больше? Угадали до отсчёта? 👇 #география #квиз #страны #карта #угадай",
+    names = [f"{name(a)} или {name(b)}" for a, b in spec["rounds"]]
+    return {"title": f"{names[0]}? И ещё 2 раунда: какая страна больше? #shorts",
+            "description": ("Три раунда: сначала страны одного размера — угадайте, потом настоящий масштаб. "
+                            + "; ".join(names) + ". Сколько угадали? Контуры и площади: Natural Earth (равновеликая проекция)."),
+            "ig_caption": f"Какая страна больше? 3 раунда: {', '.join(names)}. Сколько угадали из 3? 👇 #география #квиз #страны #карта #угадай",
             "tags": ["география", "квиз", "страны", "карта", "угадай", "shorts"]}
 
 
-MATCHUPS = [("Uzbekistan", "Japan"), ("Greenland", "Democratic Republic of the Congo"), ("Iceland", "Cuba"),
-            ("Kyrgyzstan", "Tajikistan"), ("New Zealand", "United Kingdom"), ("Italy", "United Kingdom"),
-            ("Australia", "Brazil"), ("Kazakhstan", "Greenland"), ("Egypt", "Mongolia"),
-            ("Greenland", "Saudi Arabia"), ("Uzbekistan", "United Kingdom"), ("Mongolia", "Peru")]
+# Each matchup = three rounds. No disputed borders; differences > 5%.
+MATCHUPS = [(("Uzbekistan", "Japan"), ("Iceland", "Cuba"), ("Greenland", "Democratic Republic of the Congo")),
+            (("Kyrgyzstan", "Tajikistan"), ("New Zealand", "United Kingdom"), ("Kazakhstan", "Greenland")),
+            (("Italy", "United Kingdom"), ("Egypt", "Mongolia"), ("Australia", "Brazil")),
+            (("Uzbekistan", "United Kingdom"), ("Greenland", "Saudi Arabia"), ("Mongolia", "Peru")),
+            (("Greece", "Cuba"), ("Egypt", "Tanzania"), ("Namibia", "Turkey")),
+            (("Kyrgyzstan", "Romania"), ("Norway", "Finland"), ("Chile", "Myanmar"))]
