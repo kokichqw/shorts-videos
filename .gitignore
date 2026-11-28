@@ -2,3 +2,4 @@ __pycache__/
 *.wav
 *.tmp.mp4
 prev_*.jpg
+*.tmp.mp4.*

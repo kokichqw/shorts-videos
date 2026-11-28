@@ -19,8 +19,7 @@ def title_for(L, R):
     return f"{a} против {b}. Кто победит? #shorts"
 
 
-def main():
-    out = sys.argv[1]
+def main_race(out):
     os.makedirs(os.path.join(out, "videos"), exist_ok=True)
     log_path = os.path.join(out, "log.json")
     log = json.load(open(log_path)) if os.path.exists(log_path) else []
@@ -63,14 +62,53 @@ def main():
                         "Угадали победителя до финальной стены? "
                         "Пишите в комментариях, какие правила взять дальше."),
         "tags": ["шары", "симуляция", "анимация", "кто победит", "satisfying", "shorts"],
+        "ig_caption": (f"Кто пробьёт больше стен: {long_label(L)} или {long_label(R)}? Угадали до финала? 👇 "
+                       "#симуляция #анимация #шары #satisfying #ктопобедит"),
         "result": f"{res['L']}:{res['R']}", "winner": short_label(L if won == 'L' else R),
         "share": t["share"], "duration": round(res["duration"], 1), "spec": spec,
-        "published": False,
+        "format": "race", "published": False,
     }
     log.append(meta)
     json.dump(log, open(log_path, "w"), ensure_ascii=False, indent=1)
     print(json.dumps(meta, ensure_ascii=False))
 
 
+def main_other(out, fmt):
+    import importlib
+    mod = importlib.import_module("fmt_" + fmt)
+    os.makedirs(os.path.join(out, "videos"), exist_ok=True)
+    log_path = os.path.join(out, "log.json")
+    log = json.load(open(log_path)) if os.path.exists(log_path) else []
+    used = {e.get("matchup") for e in log if e.get("format") == fmt}
+    if "--index" in sys.argv:
+        idx = int(sys.argv[sys.argv.index("--index") + 1])
+    else:
+        free = [i for i in range(len(mod.MATCHUPS)) if i not in used]
+        if not free:
+            sys.exit(f"all {fmt} matchups used: add new ones to MATCHUPS in fmt_{fmt}.py")
+        idx = free[0]
+    m = mod.MATCHUPS[idx]
+    spec = {"left": m[0], "right": m[1], "palette": len(log) % len(PALETTES)}
+    if fmt == "sort":
+        spec.update({"case": m[2], "n": 60, "seed": idx + 1})
+    elif fmt == "speed":
+        spec["distance"] = m[2]
+    date = datetime.date.today().isoformat()
+    name = f"{date}_{len(log) + 1:03d}"
+    final = os.path.join(out, "videos", name + ".mp4")
+    res = mod.render(spec, final)
+    meta = {"name": name, "date": date, "format": fmt, "matchup": idx, "file": f"videos/{name}.mp4",
+            **mod.meta(spec, res), "result": res["result"], "winner": res["winner"],
+            "duration": round(res["duration"], 1), "spec": spec, "published": False}
+    log.append(meta)
+    json.dump(log, open(log_path, "w"), ensure_ascii=False, indent=1)
+    print(json.dumps(meta, ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    main()
+    out = sys.argv[1]
+    fmt = sys.argv[sys.argv.index("--format") + 1] if "--format" in sys.argv else "race"
+    if fmt == "race":
+        main_race(out)
+    else:
+        main_other(out, fmt)
