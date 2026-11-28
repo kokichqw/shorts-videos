@@ -91,6 +91,8 @@ def main_other(out, fmt):
     spec = {"palette": len(log) % len(PALETTES)}
     if fmt == "quiz":
         spec["rounds"] = [list(p) for p in m]
+    elif fmt == "territory":
+        spec.update({"nL": m[0], "vL": m[1], "nR": m[2], "vR": m[3], "grid": m[4], "seed": idx + 1})
     else:
         spec.update({"left": m[0], "right": m[1]})
     if fmt == "sort":
