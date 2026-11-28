@@ -61,6 +61,11 @@
   "published": "scheduled 2026-11-29T16:00+05:00",
   "metricool_uuid": "5894818812912552125",
   "scheduled_for": "2026-11-29T16:00:00+05:00",
-  "approved": true
+  "approved": true,
+  "networks": [
+   "youtube",
+   "instagram"
+  ],
+  "metricool_uuid_instagram": "-5653035474573048248"
  }
 ]
