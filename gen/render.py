@@ -5,9 +5,9 @@ from PIL import Image, ImageDraw, ImageFont
 from engine import Arena, W, H, WALL_H
 
 OW, OH, FPS = 1080, 1920, 30
-AXK = {"L": 50, "R": 510}
+AXK = {"L": 95, "R": 555}       # symmetric around the frame centre
 AYA = 350
-CX = 495                      # centre of the area not covered by the Shorts button strip
+CX = 540                      # objects are centred in the frame
 TARGET_REAL = 15.0            # seconds of race before the slow-motion finish
 SLOW = 0.35
 SIM_DT = 1 / 240
@@ -90,7 +90,7 @@ class Fx:
     def step(self, dt):
         for p in self.parts:
             p[0] += p[2] * dt; p[1] += p[3] * dt; p[3] += 1600 * dt; p[5] -= dt
-        self.parts = [p for p in self.parts if p[5] > 0 and 0 < p[0] < OW - 140]
+        self.parts = [p for p in self.parts if p[5] > 0 and 0 < p[0] < OW]
         for p in self.pops:
             p[1] += 90 * dt; p[3] -= dt
         self.pops = [p for p in self.pops if p[3] > 0]
