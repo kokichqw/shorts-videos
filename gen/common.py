@@ -91,6 +91,10 @@ class Writer:
     def sound(self, kind, **kw):
         self.events.append((self.t, kind, kw))
 
+    def sound_at(self, t, kind, **kw):
+        """Sound at an exact time (not rounded to the frame grid) — for music/beat formats."""
+        self.events.append((t, kind, kw))
+
     def emit(self, img):
         if self.first is None:
             self.first = img.copy()
@@ -154,6 +158,29 @@ def make_audio(events, dur, path):
             add(t, np.sin(2 * np.pi * (300 + 900 * tt) * tt) * np.sin(np.pi * tt / 0.9), kw.get("gain", 0.35))
         elif kind == "clock":
             add(t, tone(1800, 0.04, 80), 0.25)
+        elif kind == "kick":        # synthesized drums (no samples): light, short
+            tt = np.arange(int(sr * 0.32)) / sr
+            ph = 2 * np.pi * (48 * tt + 110 / 28 * (1 - np.exp(-tt * 28)))
+            add(t, np.sin(ph) * np.exp(-tt * 9) + rng.standard_normal(len(tt)) * np.exp(-tt * 300) * 0.15, kw.get("gain", 0.9))
+        elif kind == "snare":
+            tt = np.arange(int(sr * 0.22)) / sr
+            nz = rng.standard_normal(len(tt)); nz = nz - np.concatenate([[0], nz[:-1]]) * 0.6
+            add(t, nz * np.exp(-tt * 22) * 0.45 + np.sin(2 * np.pi * 185 * tt) * np.exp(-tt * 30) * 0.5, kw.get("gain", 0.6))
+        elif kind == "clap":
+            tt = np.arange(int(sr * 0.2)) / sr
+            env = sum(np.where(tt >= o, np.exp(-(tt - o) * 90), 0) for o in (0, 0.011, 0.023)) + np.exp(-tt * 18) * 0.4
+            nz = rng.standard_normal(len(tt)); nz = nz - np.concatenate([[0], nz[:-1]]) * 0.9
+            add(t, nz * env * 0.4, kw.get("gain", 0.55))
+        elif kind == "hat":
+            n = int(sr * 0.05); nz = rng.standard_normal(n); nz = nz - np.concatenate([[0], nz[:-1]])
+            add(t, nz * np.exp(-np.arange(n) / sr * 90) * 0.25, kw.get("gain", 0.25))
+        elif kind == "tom":
+            tt = np.arange(int(sr * 0.3)) / sr
+            f0 = kw.get("f", 160)
+            add(t, np.sin(2 * np.pi * (f0 * tt - f0 * 0.3 * tt * tt / 0.3)) * np.exp(-tt * 12), kw.get("gain", 0.6))
+        elif kind == "rim":
+            tt = np.arange(int(sr * 0.06)) / sr
+            add(t, (np.sin(2 * np.pi * 1700 * tt) + 0.6 * np.sin(2 * np.pi * 820 * tt)) * np.exp(-tt * 70), kw.get("gain", 0.3))
         elif kind == "end":
             for i, fq in enumerate((523, 659, 784, 1047)):
                 add(t + i * 0.09, tone(fq, 0.6, 5), 0.25)

@@ -89,7 +89,9 @@ def main_other(out, fmt):
         idx = free[0]
     m = mod.MATCHUPS[idx]
     spec = {"palette": len(log) % len(PALETTES)}
-    if fmt == "quiz":
+    if hasattr(mod, "spec_from"):
+        spec.update(mod.spec_from(m, idx))
+    elif fmt == "quiz":
         spec["rounds"] = [list(p) for p in m]
     elif fmt == "territory":
         spec.update({"nL": m[0], "vL": m[1], "nR": m[2], "vR": m[3], "grid": m[4], "seed": idx + 1})
