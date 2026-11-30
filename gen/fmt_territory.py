@@ -86,6 +86,22 @@ def label(cnt, spd):
     return f"{cnt} {sp + ' ' if sp else ''}{word}".strip()
 
 
+# colour names per palette (same order as common.PALETTES): used when both sides have identical balls
+COLOR_NAMES = [("оранжевый", "голубой"), ("розовый", "зелёный"), ("жёлтый", "фиолетовый"),
+               ("красный", "бирюзовый"), ("синий", "оранжевый")]
+
+
+def mirror(spec):
+    return (spec["nL"], spec["vL"]) == (spec["nR"], spec["vR"])
+
+
+def side_name(spec, side):
+    """Winner/side name: the rule label, or the colour when both sides are identical."""
+    if mirror(spec):
+        return COLOR_NAMES[spec["palette"] % len(COLOR_NAMES)]["LR".index(side)]
+    return label(spec["n" + side], spec["v" + side])
+
+
 def render(spec, out, preview=None):
     grid, balls, n, cell = setup(spec)
     cols = dict(zip("LR", PALETTES[spec["palette"]]))
@@ -93,6 +109,8 @@ def render(spec, out, preview=None):
     w = Writer(out, preview)
     frames = int(RACE_S * FPS)
     img = None
+    sub = (f"одинаковые шары: {label(spec['nL'], spec['vL'])} у каждого цвета" if mirror(spec)
+           else f"слева {label(spec['nL'], spec['vL'])}, справа {label(spec['nR'], spec['vR'])}")
     for f in range(frames + 1):
         if f > 0:
             fl = 0
@@ -103,7 +121,7 @@ def render(spec, out, preview=None):
         left = sum(1 for i in range(n) for j in range(n) if grid[i][j] == 0)
         pL = left / (n * n)
         img, d = canvas()
-        header(d, "Кто захватит больше поля?", f"слева {label(spec['nL'], spec['vL'])}, справа {label(spec['nR'], spec['vR'])}")
+        header(d, "Кто захватит больше поля?", sub)
         for i in range(n):
             for j in range(n):
                 c = dark["L"] if grid[i][j] == 0 else dark["R"]
@@ -129,8 +147,9 @@ def render(spec, out, preview=None):
         winner = "ничья"
     else:
         win = "L" if left > right else "R"
-        winner = label(spec["n" + win], spec["v" + win])
-        lines = [(winner.upper(), 70, cols[win], True), ("ПОБЕДИЛ" if spec["n" + win] == 1 else "ПОБЕДИЛИ", 56, cols[win], True),
+        winner = side_name(spec, win)
+        plural = spec["n" + win] > 1 and not mirror(spec)
+        lines = [(winner.upper(), 70, cols[win], True), ("ПОБЕДИЛИ" if plural else "ПОБЕДИЛ", 56, cols[win], True),
                  (f"{max(left, right)} клеток против {min(left, right)}", 46, WHITE, True),
                  ("одна честная симуляция, без монтажа", 30, GREY, False)]
     dur = w.finish(img, lines)
@@ -139,10 +158,17 @@ def render(spec, out, preview=None):
 
 def meta(spec, res):
     a, b = label(spec["nL"], spec["vL"]), label(spec["nR"], spec["vR"])
-    return {"title": f"Битва цветов: {a} против {b}. Кто захватит поле? #shorts",
+    if mirror(spec):
+        cl, cr = side_name(spec, "L"), side_name(spec, "R")
+        return {"title": f"Битва цветов: {cl} против {cr}, шары одинаковые. Кто захватит поле? #shorts",
+                "description": (f"{cl.capitalize()} и {cr}: у каждого {a}, скорость одинаковая. Шар перекрашивает чужие клетки. "
+                                "20 секунд — у кого больше поля, тот победил. За кого болели?"),
+                "ig_caption": f"Битва цветов: {cl} против {cr}, шары одинаковые. За кого болели? 👇 #симуляция #satisfying #битвацветов #ктопобедит #анимация",
+                "tags": ["битва цветов", "симуляция", "satisfying", "кто победит", "анимация", "shorts"]}
+    return {"title": f"Битва цветов: {a} или {b}? Кто захватит поле? #shorts",
             "description": (f"Слева {a}, справа {b}. Шар перекрашивает чужие клетки и отскакивает. "
                             "20 секунд — у кого больше поля, тот победил. За кого болели? Какие правила дальше?"),
-            "ig_caption": f"Битва цветов: {a} против {b}. За кого болели? 👇 #симуляция #satisfying #битвацветов #ктопобедит #анимация",
+            "ig_caption": f"Битва цветов: {a} или {b}? За кого болели? 👇 #симуляция #satisfying #битвацветов #ктопобедит #анимация",
             "tags": ["битва цветов", "симуляция", "satisfying", "кто победит", "анимация", "shorts"]}
 
 
