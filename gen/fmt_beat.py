@@ -137,7 +137,7 @@ def render(spec, out, preview=None):
         words = []
         for i, (tl, ins, bi) in enumerate(lands):
             sy = to_s(ys[i])
-            if sy < 250 or sy > 1700:
+            if sy < 330 or sy > 1700:
                 continue
             col, wd, _ = INSTR[ins[-1]]
             since = t - tl
@@ -169,13 +169,13 @@ def render(spec, out, preview=None):
         for wx, wy, wtxt, wc in words:
             fit_text(d, (wx, wy), wtxt, 300, 48, wc)
         # fade world into the background near the top bar and the bottom 25%
-        for y0, y1, up in ((250, 330, True), (1380, 1500, False)):
+        for y0, y1, up in ((340, 420, True), (1380, 1500, False)):
             for y in range(y0, y1, 4):
                 k = (y - y0) / (y1 - y0)
                 k = 1 - k if up else k
                 ov = Image.new("RGB", (OW, 4), BG)
                 img.paste(Image.blend(img.crop((0, y, OW, y + 4)), ov, max(0, min(1, k))), (0, y))
-        d.rectangle([0, 0, OW, 250], fill=BG)
+        d.rectangle([0, 0, OW, 340], fill=BG)
         d.rectangle([0, 1500, OW, OH], fill=BG)
         # header + beat indicator
         bi = max(i for i, s in enumerate(starts) if s - 0.25 <= t) if t >= starts[0] - 0.25 else 0
