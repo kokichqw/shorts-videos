@@ -242,6 +242,13 @@
    ],
    "seed": 1
   },
-  "published": false
+  "published": "draft",
+  "metricool_uuid": "-8051951020341834681",
+  "metricool_uuid_instagram": "8809321782161522995",
+  "scheduled_for": "2026-12-01T16:00:00+05:00",
+  "networks": [
+   "youtube",
+   "instagram"
+  ]
  }
 ]
