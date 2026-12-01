@@ -24,7 +24,7 @@ def main_race(out):
     log_path = os.path.join(out, "log.json")
     log = json.load(open(log_path)) if os.path.exists(log_path) else []
     catalog = json.load(open(os.path.join(HERE, "catalog.json")))
-    used = {e["catalog_index"] for e in log}
+    used = {e["catalog_index"] for e in log if "catalog_index" in e}
     if "--index" in sys.argv:
         order = [int(sys.argv[sys.argv.index("--index") + 1])]
     else:
