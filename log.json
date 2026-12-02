@@ -347,14 +347,15 @@
    "share": "6 из 6"
   },
   "format": "race",
-  "published": "draft",
+  "published": "scheduled 2026-12-02T19:00+05:00",
   "metricool_uuid": "1597388279363158714",
   "metricool_uuid_instagram": "3140480784564307127",
-  "scheduled_for": "2026-12-02T12:00:00+05:00",
+  "scheduled_for": "2026-12-02T19:00:00+05:00",
   "networks": [
    "youtube",
    "instagram"
-  ]
+  ],
+  "slot": "12:00 (перенесён на 19:00: одобрение пришло после слота)"
  },
  {
   "name": "2026-12-02_010",
