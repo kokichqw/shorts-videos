@@ -347,7 +347,14 @@
    "share": "6 из 6"
   },
   "format": "race",
-  "published": false
+  "published": "draft",
+  "metricool_uuid": "1597388279363158714",
+  "metricool_uuid_instagram": "3140480784564307127",
+  "scheduled_for": "2026-12-02T12:00:00+05:00",
+  "networks": [
+   "youtube",
+   "instagram"
+  ]
  },
  {
   "name": "2026-12-02_010",
@@ -386,6 +393,13 @@
     ]
    ]
   },
-  "published": false
+  "published": "draft",
+  "metricool_uuid": "-7164444453039290142",
+  "metricool_uuid_instagram": "-3353851008772586097",
+  "scheduled_for": "2026-12-02T16:00:00+05:00",
+  "networks": [
+   "youtube",
+   "instagram"
+  ]
  }
 ]
