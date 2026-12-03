@@ -155,8 +155,11 @@ def render(spec, out, preview=None):
     w = Writer(out, preview)
     pL = pR = 0.0; done_at = None
     disps = {"L": {}, "R": {}}
+    slow = max(len(tL), len(tR))
+    # loser fast-forward: ramp over ~1.5 s to a cap that lets it finish within ~5 s of the winner
+    cap = max(12.0, (slow - fast) / (per * FPS * 4.0))
     while True:
-        boost = 1.0 if done_at is None else 1.0 + min(11, (w.t - done_at) * 3)   # fast-forward the loser
+        boost = 1.0 if done_at is None else 1.0 + min(cap - 1, (w.t - done_at) * (cap - 1) / 1.5)   # fast-forward the loser
         pL = min(len(tL) - 1, pL + per * boost); pR = min(len(tR) - 1, pR + per * boost)
         img, d = canvas()
         header(d, "Какая сортировка быстрее?", f"один массив: {CASES[spec['case']]}, {spec['n']} чисел")
