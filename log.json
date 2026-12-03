@@ -446,7 +446,14 @@
    "share": "5 из 6"
   },
   "format": "race",
-  "published": false
+  "published": "draft (awaiting Kokich)",
+  "metricool_uuid": "2303498783064477173",
+  "metricool_uuid_instagram": "206699425053033472",
+  "scheduled_for": "2026-12-03T12:00:00+05:00",
+  "networks": [
+   "youtube",
+   "instagram"
+  ]
  },
  {
   "name": "2026-12-03_012",
@@ -476,6 +483,13 @@
    "n": 40,
    "seed": 2
   },
-  "published": false
+  "published": "draft (awaiting Kokich)",
+  "metricool_uuid": "2113820405168754346",
+  "metricool_uuid_instagram": "6277870083804710201",
+  "scheduled_for": "2026-12-03T16:00:00+05:00",
+  "networks": [
+   "youtube",
+   "instagram"
+  ]
  }
 ]
