@@ -535,7 +535,14 @@
    "share": "5 из 6"
   },
   "format": "race",
-  "published": false
+  "published": false,
+  "metricool_uuid": "-5630377478906295431",
+  "metricool_uuid_instagram": "3941608121699551087",
+  "scheduled_for": "2026-12-04T12:00:00+05:00",
+  "networks": [
+   "youtube",
+   "instagram"
+  ]
  },
  {
   "name": "2026-12-04_014",
@@ -566,6 +573,13 @@
    "grid": 28,
    "seed": 7
   },
-  "published": false
+  "published": false,
+  "metricool_uuid": "-2058314304994784894",
+  "metricool_uuid_instagram": "6222710052969532195",
+  "scheduled_for": "2026-12-04T16:00:00+05:00",
+  "networks": [
+   "youtube",
+   "instagram"
+  ]
  }
 ]
