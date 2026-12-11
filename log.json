@@ -723,7 +723,14 @@
    "share": "6 из 6"
   },
   "format": "race",
-  "published": false
+  "published": "draft (ждёт одобрения Кокича)",
+  "metricool_uuid": "2297833090601796578",
+  "metricool_uuid_instagram": "7806778373161959463",
+  "scheduled_for": "2026-12-11T12:00:00+05:00",
+  "networks": [
+   "youtube",
+   "instagram"
+  ]
  },
  {
   "name": "2026-12-11_018",
@@ -753,6 +760,13 @@
    "n": 40,
    "seed": 8
   },
-  "published": false
+  "published": "draft (ждёт одобрения Кокича)",
+  "metricool_uuid": "-4384211917035911262",
+  "metricool_uuid_instagram": "2358482369617019690",
+  "scheduled_for": "2026-12-11T16:00:00+05:00",
+  "networks": [
+   "youtube",
+   "instagram"
+  ]
  }
 ]
