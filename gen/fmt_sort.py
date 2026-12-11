@@ -65,7 +65,9 @@ def trace(alg, arr):
             left, right = a[lo:mid], a[mid:hi]
             i = j = 0; k = lo
             while i < len(left) and j < len(right):
-                out.append((tuple(a), (lo + i, mid + j)))
+                # display snapshot must stay a permutation: merged part + what is left of both halves
+                snap = a[:k] + left[i:] + right[j:] + a[hi:]
+                out.append((tuple(snap), (k, k + len(left) - i)))
                 if left[i] <= right[j]:
                     a[k] = left[i]; i += 1
                 else:
@@ -120,7 +122,7 @@ def make_array(case, n, seed):
     return a
 
 
-def draw_bars(d, side, snap, hi, col, done, disp):
+def draw_bars(d, side, snap, hi, col, done, disp, fly_min=0.08):
     """disp: value -> displayed (float) position; bars glide to their new slot and lift while moving."""
     x0 = COL_X[side]; top, bot = 380, 1180
     d.rounded_rectangle([x0 - 5, top - 25, x0 + COL_W + 5, bot + 15], 22, fill=PANEL, outline=col, width=4)
@@ -133,8 +135,8 @@ def draw_bars(d, side, snap, hi, col, done, disp):
         delta = abs(p - snap.index(v)) if False else 0
         moving.append((v, p, h))
     pos_now = {v: i for i, v in enumerate(snap)}
-    still = [(v, p, h) for v, p, h in moving if abs(p - pos_now[v]) < 0.08]
-    fly = [(v, p, h) for v, p, h in moving if abs(p - pos_now[v]) >= 0.08]
+    still = [(v, p, h) for v, p, h in moving if abs(p - pos_now[v]) < fly_min]
+    fly = [(v, p, h) for v, p, h in moving if abs(p - pos_now[v]) >= fly_min]
     for v, p, h in still:
         c = WHITE if pos_now[v] in hi else (mix(col, 0.55, WHITE) if done else col)
         d.rectangle([x0 + 10 + p * w + 1, bot - h, x0 + 10 + (p + 1) * w - 1, bot], fill=c)
@@ -166,7 +168,8 @@ def render(spec, out, preview=None):
         for side, tr, p in (("L", tL, pL), ("R", tR, pR)):
             snap, hi = tr[int(p)]
             fin = int(p) >= len(tr) - 1
-            draw_bars(d, side, snap, hi, cols[side], fin, disps[side])
+            alg = spec["left"] if side == "L" else spec["right"]
+            draw_bars(d, side, snap, hi, cols[side], fin, disps[side], 1.5 if alg == "merge" else 0.08)
             cx = COL_X[side] + COL_W / 2
             fit_text(d, (cx, 318), NAMES[spec["left"] if side == "L" else spec["right"]], COL_W - 20, 44, cols[side])
             text(d, (cx, 1225), "сравнений", 28, GREY, bold=False)
